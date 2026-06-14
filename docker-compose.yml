@@ -1,0 +1,28 @@
+services:
+  kiro-go:
+    image: kiro-rs-local:thinking-fix
+    container_name: kiro-go
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8088:8080"
+    volumes:
+      - ./config/:/app/config/
+    environment:
+      - RUST_LOG=info
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    networks:
+      - warp_net
+      - panel_net
+    restart: unless-stopped
+
+networks:
+  warp_net:
+    name: grok2api_default
+    external: true
+  panel_net:
+    name: 1panel-network
+    external: true
